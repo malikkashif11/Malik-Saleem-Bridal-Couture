@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Order | Saleem Bridal Clothes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --wine: #4a0e1c;
+            --wine-dark: #330913;
+            --gold: #c29b57;
+            --gold-light: #e3c88f;
+            --ivory: #fbf5ee;
+            --blush: #f1e0da;
+            --ink: #2a1a1d;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: "Jost", Arial, sans-serif; background: var(--ivory); color: var(--ink); line-height: 1.6; }
+        a { color: inherit; text-decoration: none; }
+        :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+        /* Header */
+        header { background: var(--wine-dark); border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 10; }
+        .bar { max-width: 1100px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+        .logo { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.7rem; font-weight: 700; color: var(--gold-light); letter-spacing: 1px; }
+        nav { display: flex; gap: 6px; flex-wrap: wrap; }
+        nav a { color: var(--ivory); padding: 8px 16px; border-radius: 30px; font-size: 0.95rem; transition: background 0.25s, color 0.25s; }
+        nav a:hover { background: rgba(194, 155, 87, 0.2); color: var(--gold-light); }
+        nav a.order { background: var(--gold); color: var(--wine-dark); font-weight: 500; }
+
+        /* Hero */
+        .hero { background: var(--wine); padding: 52px 24px 0; text-align: center; }
+        .hero h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2.2rem, 6vw, 3.8rem); font-weight: 600; color: var(--ivory); line-height: 1.1; margin-bottom: 10px; }
+        .hero p { color: var(--gold-light); max-width: 520px; margin: 0 auto; }
+        .hero img { display: block; width: 100%; max-width: 700px; height: auto; margin: 36px auto 0; border: 6px solid var(--gold); border-bottom: none; border-radius: 160px 160px 0 0; }
+
+        /* Form */
+        main { max-width: 860px; margin: 0 auto; padding: 56px 20px 72px; }
+        fieldset { background: #fff; border: 1px solid var(--blush); border-top: 3px solid var(--gold); border-radius: 6px; padding: 8px 26px 26px; margin-bottom: 26px; box-shadow: 0 8px 22px rgba(74, 14, 28, 0.07); }
+        legend { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.7rem; font-weight: 700; color: var(--wine); padding: 0 12px; }
+        .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px 22px; margin-top: 16px; }
+        .field { display: flex; flex-direction: column; gap: 6px; }
+        .full { grid-column: 1 / -1; }
+        label { font-size: 0.9rem; font-weight: 500; color: var(--wine); }
+        input, select, textarea {
+            font-family: inherit; font-size: 1rem; color: var(--ink);
+            background: var(--ivory); border: 1px solid #d9c3b8; border-radius: 6px;
+            padding: 11px 13px; width: 100%;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(194, 155, 87, 0.25); }
+        textarea { resize: vertical; min-height: 110px; }
+        input[type="file"] { padding: 9px; background: #fff; }
+        .note { font-size: 0.85rem; color: #6d5a5e; }
+        .note a { color: var(--wine); text-decoration: underline; }
+
+        /* Buttons */
+        .actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+        .btn { font-family: inherit; font-size: 1rem; font-weight: 500; padding: 14px 40px; border-radius: 40px; cursor: pointer; transition: background 0.25s, transform 0.25s; }
+        .btn-primary { background: var(--gold); color: var(--wine-dark); border: 2px solid var(--gold); }
+        .btn-primary:hover { background: var(--gold-light); border-color: var(--gold-light); transform: translateY(-2px); }
+        .btn-reset { background: transparent; color: var(--wine); border: 2px solid var(--wine); }
+        .btn-reset:hover { background: var(--wine); color: var(--ivory); }
+        .thanks { text-align: center; margin-top: 34px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.8rem; color: var(--wine); }
+
+        footer { background: #1f050c; color: var(--gold-light); text-align: center; padding: 22px 24px; font-size: 0.9rem; }
+
+        @media (max-width: 600px) {
+            fieldset { padding: 6px 16px 20px; }
+            .hero img { border-radius: 100px 100px 0 0; }
+        }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="bar">
+            <a class="logo" href="saleembridal1.html">Saleem Bridal</a>
+            <nav>
+                <a href="saleembridal1.html">Home</a>
+                <a href="saleemcontent1.html">Content</a>
+                <a class="order" href="saleemorderfile1 .html">Place order</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>Place your order</h1>
+        <p>Fill in your details and measurements and we will stitch your dress to fit.</p>
+        <img src="malik saleem pic.jfif" alt="Malik Saleem">
+    </div>
+
+    <main>
+        <!-- Jab backend ya Formspree ready ho to action="" mein uska link daal do -->
+        <form action="#" method="post" enctype="multipart/form-data">
+
+            <fieldset>
+                <legend>Customer Information</legend>
+                <div class="row">
+                    <div class="field">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" name="fullname" placeholder="Enter name" required>
+                    </div>
+                    <div class="field">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter phone number" required>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter email" required>
+                    </div>
+                    <div class="field">
+                        <label for="country">Select Country</label>
+                        <select id="country" name="country" required>
+                            <option value="">Choose Country</option>
+                            <option value="Pakistan">Pakistan</option>
+                            <option value="India">India</option>
+                            <option value="UAE">United Arab Emirates</option>
+                            <option value="UK">United Kingdom</option>
+                            <option value="USA">United States</option>
+                            <option value="Canada">Canada</option>
+                            <option value="Saudi Arabia">Saudi Arabia</option>
+                        </select>
+                    </div>
+                    <div class="field full">
+                        <label for="address">Complete Delivery Address</label>
+                        <textarea id="address" name="address" rows="4" placeholder="Enter your complete address" required></textarea>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Bridal Dress Details</legend>
+                <div class="row">
+                    <div class="field">
+                        <label for="dressname">Dress Name</label>
+                        <select id="dressname" name="dress_name" required>
+                            <option value="" disabled selected>Select here</option>
+                            <option value="Frafiq bodor">Frafiq bodor</option>
+                            <option value="Kat work">Kat work</option>
+                            <option value="Farchii">Farchii</option>
+                        </select>
+                        <span class="note">For details about the dress, please visit our <a href="saleem brital couture.html">homepage</a>. Thanks!</span>
+                    </div>
+                    <div class="field">
+                        <label for="dresscategory">Dress Category</label>
+                        <select id="dresscategory" name="dress_category" required>
+                            <option value="" disabled selected>Select here</option>
+                            <option value="Bridal">Bridal</option>
+                            <option value="Nikah">Nikah</option>
+                            <option value="Barat">Barat</option>
+                            <option value="Walima">Walima</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="color">Dress Color</label>
+                        <select id="color" name="color">
+                            <option value="">Choose Color</option>
+                            <option>Red</option>
+                            <option>Maroon</option>
+                            <option>Burgundy</option>
+                            <option>Golden</option>
+                            <option>Rose Gold</option>
+                            <option>Pink</option>
+                            <option>Baby Pink</option>
+                            <option>Peach</option>
+                            <option>Champagne</option>
+                            <option>Ivory</option>
+                            <option>White</option>
+                            <option>Off White</option>
+                            <option>Silver</option>
+                            <option>Emerald Green</option>
+                            <option>Bottle Green</option>
+                            <option>Navy Blue</option>
+                            <option>Royal Blue</option>
+                            <option>Black</option>
+                            <option>Purple</option>
+                            <option>Lavender</option>
+                            <option>Lilac</option>
+                            <option>Mustard</option>
+                            <option>Copper</option>
+                            <option>Rust</option>
+                            <option>Coral</option>
+                            <option>Mint Green</option>
+                            <option>Turquoise</option>
+                            <option>Beige</option>
+                            <option>Cream</option>
+                            <option>Dusty Rose</option>
+                            <option>Custom Color</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="fabric">Fabric Preference</label>
+                        <select id="fabric" name="fabric" required>
+                            <option value="">Select Fabric</option>
+                            <option>Raw Silk</option>
+                            <option>Pure Silk</option>
+                            <option>Organza</option>
+                            <option>Chiffon</option>
+                            <option>Net</option>
+                            <option>Velvet</option>
+                            <option>Jamawar</option>
+                            <option>Tissue</option>
+                            <option>Banarsi</option>
+                            <option>Georgette</option>
+                            <option>Katan Silk</option>
+                            <option>Satin</option>
+                            <option>Tulle</option>
+                            <option>Custom Fabric</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="dresssize">Dress Size</label>
+                        <select id="dresssize" name="dress_size">
+                            <option value="">Choose Size</option>
+                            <option>XS</option>
+                            <option>S</option>
+                            <option>M</option>
+                            <option>L</option>
+                            <option>XL</option>
+                            <option>XXL</option>
+                            <option>custom</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="customsize">Custom Size</label>
+                        <input type="text" id="customsize" name="custom_size" placeholder="Enter Size">
+                    </div>
+                    <div class="field">
+                        <label for="quantity">Dress Quantity</label>
+                        <input type="number" id="quantity" name="quantity" min="1" max="20" value="1" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Body Measurements</legend>
+                <div class="row">
+                    <div class="field">
+                        <label for="shoulder">Shoulder</label>
+                        <input type="number" id="shoulder" name="shoulder" step="0.25" min="0" placeholder="Size in inches" required>
+                    </div>
+                    <div class="field">
+                        <label for="bust">Bust</label>
+                        <input type="number" id="bust" name="bust" step="0.25" min="0" placeholder="Size in inches" required>
+                    </div>
+                    <div class="field">
+                        <label for="waist">Waist</label>
+                        <input type="number" id="waist" name="waist" step="0.25" min="0" placeholder="Size in inches" required>
+                    </div>
+                    <div class="field">
+                        <label for="hips">Hips</label>
+                        <input type="number" id="hips" name="hips" step="0.25" min="0" placeholder="Size in inches" required>
+                    </div>
+                    <div class="field">
+                        <label for="sleeve">Sleeve Length</label>
+                        <input type="number" id="sleeve" name="sleeve_length" step="0.25" min="0" placeholder="Size in inches" required>
+                    </div>
+                    <div class="field">
+                        <label for="armhole">Armhole</label>
+                        <input type="number" id="armhole" name="armhole" step="0.25" min="0" placeholder="Size in inches" required>
+                    </div>
+                    <div class="field">
+                        <label for="shirtlength">Shirt Length</label>
+                        <input type="number" id="shirtlength" name="shirt_length" step="0.25" min="0" placeholder="Size in inches" required>
+                    </div>
+                    <div class="field">
+                        <label for="trouserlength">Trouser Length</label>
+                        <input type="number" id="trouserlength" name="trouser_length" step="0.25" min="0" placeholder="Size in inches" required>
+                    </div>
+                    <div class="field">
+                        <label for="height">Height</label>
+                        <input type="number" id="height" name="height" step="0.25" min="0" placeholder="Size in inches" required>
+                    </div>
+                    <div class="field full">
+                        <label for="suggestions">For suggestions</label>
+                        <textarea id="suggestions" name="suggestions" rows="4" placeholder="Enter your suggestions or special requests here"></textarea>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Customization Details</legend>
+                <div class="row">
+                    <div class="field">
+                        <label for="embroidery">Embroidery Preference</label>
+                        <select id="embroidery" name="embroidery">
+                            <option value="">Select Embroidery</option>
+                            <option>Hand Embroidery</option>
+                            <option>Machine Embroidery</option>
+                            <option>Zardozi Work</option>
+                            <option>Mirror Work</option>
+                            <option>Thread Work</option>
+                            <option>Stone Work</option>
+                            <option>Custom Design</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="dupatta">Dupatta Style</label>
+                        <select id="dupatta" name="dupatta">
+                            <option value="">Select Dupatta Style</option>
+                            <option>Single Dupatta</option>
+                            <option>Double Dupatta</option>
+                            <option>Heavy Embroidered</option>
+                            <option>Light Embroidered</option>
+                            <option>Plain Dupatta</option>
+                            <option>Custom Style</option>
+                        </select>
+                    </div>
+                    <div class="field full">
+                        <label for="requirements">Additional Requirements</label>
+                        <textarea id="requirements" name="requirements" rows="4" placeholder="Describe your custom design requirements"></textarea>
+                    </div>
+                    <div class="field full">
+                        <label for="refimage">Upload Reference Image</label>
+                        <input type="file" id="refimage" name="reference_image" accept="image/*">
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Order Information</legend>
+                <div class="row">
+                    <div class="field">
+                        <label for="deliverydate">Required Delivery Date</label>
+                        <input type="date" id="deliverydate" name="delivery_date">
+                    </div>
+                    <div class="field">
+                        <label for="deliverymethod">Delivery Method</label>
+                        <select id="deliverymethod" name="delivery_method">
+                            <option value="">Select Delivery Method</option>
+                            <option>Home Delivery</option>
+                            <option>Self Pickup</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="paymentmethod">Payment Method</label>
+                        <select id="paymentmethod" name="payment_method">
+                            <option value="">Select Payment Method</option>
+                            <option>Bank Transfer</option>
+                            <option>Cash on Delivery</option>
+                            <option>Advance Payment</option>
+                        </select>
+                    </div>
+                    <div class="field full">
+                        <label for="instructions">Special Instructions</label>
+                        <textarea id="instructions" name="instructions" rows="4" placeholder="Write any special instructions"></textarea>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="actions">
+                <input class="btn btn-primary" type="submit" value="Place Order">
+                <input class="btn btn-reset" type="reset" value="Reset Form">
+            </div>
+
+            <p class="thanks">Thank you</p>
+        </form>
+    </main>
+
+    <footer>&copy; 2026 Saleem Bridal Clothes. All rights reserved.</footer>
+</body>
+</html>
